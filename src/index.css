@@ -1,0 +1,158 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Comic+Neue:wght@400;700&display=swap');
+
+:root {
+  --bg-dark: #050510;
+  --neon-blue: #00f2ff;
+  --neon-green: #39ff14;
+  --neon-pink: #ff00ff;
+  --neon-yellow: #ffff00;
+  --border-glow: 0 0 10px var(--neon-blue), 0 0 20px var(--neon-blue);
+  --text-glow: 0 0 5px #fff, 0 0 10px var(--neon-blue);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: #fff;
+  font-family: 'Comic Neue', cursive;
+  overflow-x: hidden;
+  background-image: 
+    radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 40px),
+    radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 30px),
+    radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 40px);
+  background-size: 550px 550px, 350px 350px, 250px 250px;
+  background-position: 0 0, 40px 60px, 130px 270px;
+  animation: starScroll 100s linear infinite;
+}
+
+@keyframes starScroll {
+  from { background-position: 0 0, 40px 60px, 130px 270px; }
+  to { background-position: 550px 550px, 390px 610px, 380px 820px; }
+}
+
+h1, h2, h3, .pixel-font {
+  font-family: 'Press Start 2P', cursive;
+  text-transform: uppercase;
+  line-height: 1.5;
+}
+
+.glow-text-blue { text-shadow: var(--text-glow); color: var(--neon-blue); }
+.glow-text-green { text-shadow: 0 0 10px var(--neon-green); color: var(--neon-green); }
+.glow-text-pink { text-shadow: 0 0 10px var(--neon-pink); color: var(--neon-pink); }
+
+.flash-border {
+  border: 4px solid var(--neon-blue);
+  box-shadow: var(--border-glow);
+}
+
+.btn-3d {
+  background: var(--neon-blue);
+  color: #000;
+  border: 4px solid #fff;
+  padding: 10px 20px;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 14px;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.1s;
+  box-shadow: 4px 4px 0px #000;
+  cursor: pointer;
+}
+
+.btn-3d:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #000, 0 0 15px var(--neon-blue);
+  background: #fff;
+}
+
+.btn-3d:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0px 0px 0px #000;
+}
+
+marquee {
+  background: #000;
+  border-top: 2px solid var(--neon-green);
+  border-bottom: 2px solid var(--neon-green);
+  padding: 5px 0;
+  color: var(--neon-green);
+  font-family: 'Press Start 2P', cursive;
+  font-size: 12px;
+}
+
+.card {
+  background: rgba(0, 0, 0, 0.8);
+  border: 3px solid var(--neon-pink);
+  padding: 15px;
+  transition: all 0.2s;
+  text-align: center;
+}
+
+.card:hover {
+  transform: scale(1.05) rotate(1deg);
+  box-shadow: 0 0 20px var(--neon-pink);
+  z-index: 10;
+}
+
+@keyframes shake {
+  0% { transform: translate(1px, 1px) rotate(0deg); }
+  10% { transform: translate(-1px, -2px) rotate(-1deg); }
+  20% { transform: translate(-3px, 0px) rotate(1deg); }
+  30% { transform: translate(3px, 2px) rotate(0deg); }
+  40% { transform: translate(1px, -1px) rotate(1deg); }
+  50% { transform: translate(-1px, 2px) rotate(-1deg); }
+  60% { transform: translate(-3px, 1px) rotate(0deg); }
+  70% { transform: translate(3px, 1px) rotate(-1deg); }
+  80% { transform: translate(-1px, -1px) rotate(1deg); }
+  90% { transform: translate(1px, 2px) rotate(0deg); }
+  100% { transform: translate(1px, -2px) rotate(-1deg); }
+}
+
+.shake {
+  animation: shake 0.1s infinite;
+}
+
+.float-title {
+  animation: float 3s infinite ease-in-out;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-5px) rotate(0.5deg); }
+  50% { transform: translateY(0) rotate(0deg); }
+  75% { transform: translateY(5px) rotate(-0.5deg); }
+}
+
+.explode {
+  animation: explosion 1s ease-out forwards;
+}
+
+@keyframes explosion {
+  0% { transform: scale(1); filter: brightness(1) contrast(1); }
+  20% { transform: scale(1.2); filter: brightness(2) contrast(2) hue-rotate(45deg); }
+  50% { transform: scale(2); opacity: 1; filter: brightness(5) saturate(0); }
+  100% { transform: scale(6); opacity: 0; filter: brightness(10) blur(20px); }
+}
+
+.pow-text {
+  position: absolute;
+  font-family: 'Press Start 2P', cursive;
+  color: var(--neon-yellow);
+  -webkit-text-stroke: 2px #ff0000;
+  font-size: 32px;
+  pointer-events: none;
+  z-index: 100;
+  text-shadow: 4px 4px 0 #000;
+  animation: powFade 0.8s ease-out forwards;
+}
+
+@keyframes powFade {
+  0% { transform: scale(0.5) rotate(-20deg); opacity: 1; }
+  50% { transform: scale(1.5) rotate(0deg); opacity: 1; }
+  100% { transform: scale(2.5) rotate(20deg); opacity: 0; }
+}
